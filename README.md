@@ -1,6 +1,6 @@
-# Diário de Performance
+# Diario de Performance
 
-Projeto front-end criado para a atividade de **Performance Web**. A aplicação demonstra uma página otimizada com foco em boas práticas de carregamento, imagens, CSS, JavaScript e análise com Lighthouse.
+Projeto front-end criado para a atividade de **Performance Web**. A aplicacao demonstra uma pagina otimizada com foco em boas praticas de carregamento, imagens, CSS, JavaScript e analise com Lighthouse.
 
 ## Tecnologias utilizadas
 
@@ -23,7 +23,7 @@ Abra no navegador:
 http://localhost:5173
 ```
 
-Para gerar a versão final minificada:
+Para gerar a versao final minificada:
 
 ```bash
 npm run build
@@ -36,86 +36,79 @@ Abra:
 http://localhost:4173
 ```
 
-## Análise inicial
+## Breve descricao do projeto
 
-A análise inicial foi feita no Chrome DevTools, usando a aba **Lighthouse**.
+O projeto e uma pagina em formato de diario tecnico sobre performance web. Ela apresenta cards com temas como Lighthouse, otimizacao de imagens, remocao de codigo nao utilizado e CSS responsivo.
 
-Configuração usada:
+O objetivo da atividade foi analisar uma versao inicial, identificar gargalos de carregamento e aplicar melhorias para tornar a pagina mais leve, estavel e adequada para avaliacao no Lighthouse.
+
+## Gargalos identificados
+
+A analise inicial foi feita no Chrome DevTools, usando a aba **Lighthouse**.
+
+Configuracao usada:
 
 - Mode: Navigation
 - Device: Mobile
 - Categories: Performance, Accessibility, Best Practices e SEO
-- Network: simulação padrão do Lighthouse
+- Network: simulacao padrao do Lighthouse
 
-### Gargalos identificados antes da otimização
+Principais gargalos encontrados antes da otimizacao:
 
-- Imagens não estavam otimizadas.
-- Algumas imagens carregavam mesmo fora da área inicial da página.
-- Existiam imports e trechos de código sem uso.
-- CSS poderia ser reduzido e melhor organizado.
-- O carregamento inicial poderia ser melhorado com arquivos menores.
+- Imagens sem otimizacao adequada para web.
+- Imagens carregando mesmo quando estavam fora da area inicial da pagina.
+- Possibilidade de imports e trechos de codigo sem uso.
+- CSS com margem para reducao e organizacao.
+- Carregamento inicial prejudicado por arquivos maiores do que o necessario.
 
-Print/relatório inicial:
+Relatorio da versao antes da otimizacao:
 
-> Adicione aqui o print ou PDF gerado antes da otimização.
-
-Exemplo de arquivo:
-
-```txt
-public/reports/lighthouse-antes.pdf
-```
+- [public/reports/relatorio-antes.pdf](public/reports/relatorio-antes.pdf)
 
 ## Melhorias aplicadas
 
-### 1. Otimização de imagens
+### Otimizacao de imagens
 
 - Imagens convertidas para `.webp`.
 - Imagens redimensionadas para o tamanho usado na interface.
-- Uso de `loading="lazy"` nas imagens que não aparecem no topo da página.
+- Uso de `loading="lazy"` nas imagens que nao aparecem no topo da pagina.
 - Uso de `decoding="async"` para melhorar o carregamento visual.
-- Definição de `width` e `height` para reduzir problemas de layout.
+- Definicao de `width` e `height` para reduzir mudancas inesperadas de layout.
 
-### 2. HTML, CSS e JavaScript
+### HTML, CSS e JavaScript
 
-- Build de produção com Vite, que gera arquivos minificados automaticamente.
+- Build de producao com Vite, que gera arquivos minificados automaticamente.
 - CSS revisado e mantido apenas com classes usadas no projeto.
-- Remoção de funções, estilos e imports não utilizados.
+- Remocao de funcoes, estilos e imports nao utilizados.
+- Estrutura da pagina organizada com componentes React reutilizaveis.
 
-### 3. Imports mais enxutos
+### Boas praticas de acessibilidade e SEO
 
-- Uso apenas dos componentes necessários da biblioteca `lucide-react`.
-- Evitado o uso de bibliotecas grandes sem necessidade.
+- Uso de textos alternativos nas imagens.
+- HTML com estrutura semantica.
+- Inclusao de metadados basicos no documento.
 
-## Reanálise após otimização
+Relatorio da versao depois da otimizacao:
 
-Após aplicar as melhorias, foi gerado um novo relatório no Lighthouse.
-
-Print/relatório final:
-
-> Adicione aqui o print ou PDF gerado depois da otimização.
-
-Exemplo de arquivo:
-
-```txt
-public/reports/lighthouse-depois.pdf
-```
+- [public/reports/relatorio-depois.pdf](public/reports/relatorio-depois.pdf)
 
 ## Comparativo antes e depois
 
-| Métrica | Antes | Depois | Comentário |
-|---|---:|---:|---|
-| Performance | ___ | ___ | Melhorou após reduzir peso das imagens e gerar build minificado. |
-| Accessibility | ___ | ___ | Melhorou com textos alternativos nas imagens. |
-| Best Practices | ___ | ___ | Melhorou com recursos otimizados e estrutura limpa. |
-| SEO | ___ | ___ | Melhorou com meta description e HTML semântico. |
+| Item analisado | Antes | Depois | Comentario |
+|---|---|---|---|
+| Imagens | Recursos mais pesados e sem estrategia clara de carregamento. | Imagens em `.webp`, com dimensoes definidas e carregamento tardio quando aplicavel. | A reducao do peso das imagens ajuda principalmente no carregamento em dispositivos moveis. |
+| Carregamento inicial | A pagina podia carregar recursos nao essenciais logo no inicio. | Recursos visuais fora da primeira dobra usam `loading="lazy"`. | O navegador prioriza melhor o que aparece primeiro para o usuario. |
+| CSS e JavaScript | Havia margem para remover codigo desnecessario. | Build final minificado pelo Vite e codigo mais enxuto. | Arquivos menores reduzem o custo de download, parse e execucao. |
+| Layout | Imagens podiam causar instabilidade visual durante o carregamento. | Imagens possuem `width` e `height` definidos. | Isso reduz deslocamentos de layout e melhora a experiencia percebida. |
+| Relatorio Lighthouse | [relatorio-antes.pdf](public/reports/relatorio-antes.pdf) | [relatorio-depois.pdf](public/reports/relatorio-depois.pdf) | Os PDFs documentam os prints/resultados usados no comparativo. |
 
-## Técnicas que trouxeram maior impacto
+## Tecnicas que trouxeram maior impacto
 
-As melhorias com maior impacto foram a conversão das imagens para `.webp`, o uso de `loading="lazy"` nas imagens fora da primeira dobra e a geração do build de produção minificado com Vite. Essas ações reduzem o tamanho dos recursos carregados e melhoram a experiência do usuário, principalmente em conexões lentas.
+As melhorias com maior impacto foram a conversao das imagens para `.webp`, o uso de `loading="lazy"` nas imagens fora da primeira dobra e a geracao do build de producao minificado com Vite. Essas acoes reduzem o tamanho dos recursos carregados e melhoram a experiencia do usuario, principalmente em conexoes lentas.
 
-## Como gerar os relatórios da atividade
+## Como gerar os relatorios da atividade
 
-### Relatório antes
+### Relatorio antes
 
 1. Rode o projeto em modo desenvolvimento:
 
@@ -130,18 +123,13 @@ http://localhost:5173
 ```
 
 3. Aperte `F12`.
-4. Vá na aba **Lighthouse**.
+4. Va na aba **Lighthouse**.
 5. Selecione **Mobile**.
 6. Marque **Performance**, **Accessibility**, **Best Practices** e **SEO**.
 7. Clique em **Analyze page load**.
-8. Tire print da pontuação ou salve o relatório em PDF.
-9. Salve como:
+8. Tire print da pontuacao ou salve o relatorio em PDF.
 
-```txt
-public/reports/lighthouse-antes.pdf
-```
-
-### Relatório depois
+### Relatorio depois
 
 1. Gere o build otimizado:
 
@@ -158,28 +146,12 @@ http://localhost:4173
 
 3. Gere novamente o Lighthouse.
 4. Tire print ou salve em PDF.
-5. Salve como:
 
-```txt
-public/reports/lighthouse-depois.pdf
-```
-
-## Como salvar o relatório em PDF
+## Como salvar o relatorio em PDF
 
 Depois que o Lighthouse terminar:
 
-1. Clique nos três pontinhos no canto superior do relatório.
+1. Clique nos tres pontinhos no canto superior do relatorio.
 2. Clique em **Print**.
 3. Escolha **Salvar como PDF**.
 4. Salve o arquivo na pasta `public/reports`.
-
-## Como publicar no GitHub
-
-```bash
-git init
-git add .
-git commit -m "Projeto de performance web otimizado"
-git branch -M main
-git remote add origin https://github.com/SEU_USUARIO/performance-web-diario.git
-git push -u origin main
-```
